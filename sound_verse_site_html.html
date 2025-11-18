@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SoundVerse - Gravadora Virtual</title>
+  <meta name="description" content="SoundVerse — Gravadora virtual focada em música urbana e eletrônica. Envie demos, conheça artistas e ouça lançamentos." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050507; /* dark */
+      --card:#0b0b10;
+      --muted:#9aa0a6;
+      --accent:#00d1ff; /* neon blue */
+      --glass: rgba(255,255,255,0.04);
+      --radius:18px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #07070a 100%);
+      color:#e9eef6; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.45;
+      padding-bottom:64px;
+    }
+    a{color:inherit; text-decoration:none}
+    header{
+      position:fixed; inset:0 0 auto 0; top:0; left:0; right:0; height:72px; backdrop-filter:blur(6px);
+      display:flex; align-items:center; justify-content:space-between; padding:12px 20px; z-index:60;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04)); border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#6affff);
+      display:grid; place-items:center; font-family:Orbitron, sans-serif; font-weight:800; color:#02131a;
+      box-shadow:0 6px 20px rgba(0,0,0,0.6);
+    }
+    .brand h1{font-size:16px; margin:0}
+    nav{display:flex; gap:18px; align-items:center}
+    nav a{font-weight:600; font-size:14px; color:var(--muted)}
+    .btn-send{background:linear-gradient(90deg,var(--accent),#6affff); color:#02131a; padding:10px 14px; border-radius:12px; font-weight:700}
+
+    main{padding:110px 20px 40px; max-width:1200px; margin:0 auto}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr; gap:20px; align-items:center}
+    .hero-inner{display:flex; flex-direction:column; gap:18px}
+    .kicker{font-weight:700; color:var(--accent); letter-spacing:1px; font-size:13px}
+    h2{font-family:Orbitron, sans-serif; font-size:40px; margin:0; line-height:1.02}
+    p.lead{color:var(--muted); max-width:720px}
+    .hero-cta{display:flex; gap:12px}
+    .btn-ghost{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.06); background:transparent}
+
+    /* Grid sections */
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; align-items:start}
+
+    /* Cards */
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01)); padding:18px; border-radius:var(--radius); box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+
+    /* Artists */
+    .artists{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:14px}
+    .artist{display:flex; gap:12px; align-items:center}
+    .artist .avatar{width:72px; height:72px; border-radius:12px; background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:grid; place-items:center; font-weight:700}
+    .artist h4{margin:0}
+    .artist p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Releases */
+    .releases{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-top:12px}
+    .release{border-radius:12px; overflow:hidden}
+    .cover{aspect-ratio:1/1; display:block; width:100%; object-fit:cover}
+    .release .meta{padding:8px}
+
+    /* Services list */
+    .services{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px}
+    .service{padding:14px; border-radius:12px; background:var(--glass)}
+    .service h5{margin:0 0 8px 0}
+
+    /* Demo form */
+    form{display:grid; gap:10px}
+    input, textarea{background:transparent; border:1px solid rgba(255,255,255,0.06); padding:10px 12px; border-radius:10px; color:inherit}
+    input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.35)}
+    .small{font-size:13px; color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:40px; padding:30px 0; border-top:1px solid rgba(255,255,255,0.03)}
+    .socials{display:flex; gap:12px}
+
+    /* Floating whatsapp */
+    .whatsapp{position:fixed; right:18px; bottom:18px; z-index:80; width:56px; height:56px; border-radius:999px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),#00b3ff); box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+
+    /* Responsive */
+    @media(min-width:900px){
+      .hero{grid-template-columns:1fr 420px}
+      h2{font-size:56px}
+    }
+
+    /* small animations */
+    .fade-up{transform-origin:center; transform:translateY(10px); opacity:0; transition:all 420ms cubic-bezier(.2,.9,.2,1)}
+    .fade-up.in{transform:translateY(0); opacity:1}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SV</div>
+      <div>
+        <h1>SoundVerse</h1>
+        <div class="small">Gravadora Virtual • Música Urbana & Eletrônica</div>
+      </div>
+    </div>
+    <nav aria-label="Menu principal">
+      <a href="#artistas">Artistas</a>
+      <a href="#lancamentos">Lançamentos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+      <a class="btn-send" href="#enviar">Enviar Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner card fade-up" id="intro">
+        <div class="kicker">LANÇAMENTO & DESCOBERTA</div>
+        <h2>SoundVerse — Conectando artistas ao futuro da música.</h2>
+        <p class="lead">Gravadora virtual independente especializada em produção, distribuição digital e marketing para artistas de música urbana e eletrônica. Transformamos demos em lançamentos profissionais.</p>
+        <div class="hero-cta">
+          <a class="btn-send" href="#lancamentos">Ouça Agora</a>
+          <a class="btn-ghost" href="#enviar">Enviar Demo</a>
+        </div>
+      </div>
+
+      <div class="card fade-up" id="player">
+        <h3 style="margin:0 0 10px 0;">Último Lançamento</h3>
+        <!-- Placeholder de player - troque pelo embed do Spotify se desejar -->
+        <div style="border-radius:12px; overflow:hidden; background:linear-gradient(180deg,#06060a,#0a0a0f); padding:12px;">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&q=60&fit=crop&w=800" alt="capa" style="width:100%; border-radius:10px; aspect-ratio:16/9; object-fit:cover;">
+          <div style="padding:10px 0; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Single — "Nebula Nights"</strong>
+              <div class="small">Artista • 1 nov 2025</div>
+            </div>
+            <div>
+              <a class="btn-ghost" href="#">Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artistas" style="margin-top:26px;">
+      <div class="card fade-up">
+        <h3>Artistas em destaque</h3>
+        <div class="artists" style="margin-top:12px;">
+          <div class="artist">
+            <div class="avatar">AL</div>
+            <div>
+              <h4>ALYX</h4>
+              <p>Producer • Link: Spotify</p>
+            </div>
+          </div>
+          <div class="artist">
+            <div class="avatar">RM</div>
+            <div>
+              <h4>RUM✶MOR</h4>
+              <p>Vocal • Link: Youtube</p>
+            </div>
+          </div>
+          <div class="artist">
+            <div class="avatar">ZT</div>
+            <div>
+              <h4>Zaetro</h4>
+              <p>DJ / Live sets</p>
+            </div>
+          </div>
+          <div class="artist">
+            <div class="avatar">NV</div>
+            <div>
+              <h4>NOVA</h4>
+              <p>Synthwave • Link</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lancamentos" style="margin-top:20px;">
+      <div class="card fade-up">
+        <h3>Últimos Lançamentos</h3>
+        <div class="releases">
+          <div class="release">
+            <img class="cover" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&q=60&fit=crop&w=800" alt="capa 1">
+            <div class="meta">
+              <strong>Nebula Nights</strong>
+              <div class="small">ALYX • Single • 1 nov 2025</div>
+            </div>
+          </div>
+          <div class="release">
+            <img class="cover" src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&q=60&fit=crop&w=800" alt="capa 2">
+            <div class="meta">
+              <strong>City Pulse</strong>
+              <div class="small">RUM✶MOR • EP</div>
+            </div>
+          </div>
+          <div class="release">
+            <img class="cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&q=60&fit=crop&w=800" alt="capa 3">
+            <div class="meta">
+              <strong>Midnight Drive</strong>
+              <div class="small">Zaetro • Single</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" style="margin-top:20px;">
+      <div class="card fade-up">
+        <h3>Serviços</h3>
+        <div class="services">
+          <div class="service">
+            <h5>Distribuição Digital</h5>
+            <p class="small">Publicação em plataformas (Spotify, Apple, YouTube Music) com relatórios mensais.</p>
+          </div>
+          <div class="service">
+            <h5>Produção & Mix/Master</h5>
+            <p class="small">Produção completa com engenheiros parceiros, seleção de samples e finalização profissional.</p>
+          </div>
+          <div class="service">
+            <h5>Marketing & Design</h5>
+            <p class="small">Campanhas nas redes, assets para anúncios, capas e identidade visual.</p>
+          </div>
+          <div class="service">
+            <h5>Gestão de Carreira</h5>
+            <p class="small">Estratégia de lançamento, roadmap e agendamento de shows/colabs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="enviar" style="margin-top:20px;">
+      <div class="card fade-up">
+        <h3>Enviar sua Demo</h3>
+        <p class="small">Preencha o formulário abaixo e nossa equipe ouvirá seu material. Só envie 1 faixa por submissão.</p>
+        <form id="demoForm">
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          <input type="email" id="email" name="email" placeholder="Seu e‑mail" required>
+          <input type="url" id="link" name="link" placeholder="Link para a música (SoundCloud, YouTube, Dropbox...)" required>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Mensagem breve sobre a faixa / gênero / referências"></textarea>
+          <div style="display:flex; gap:8px; align-items:center">
+            <button type="submit" class="btn-send">Enviar Demo</button>
+            <div class="small">Resposta em até 10 dias úteis (automação opcional).</div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contato" style="margin-top:20px;">
+      <div class="card fade-up">
+        <h3>Contato & Redes</h3>
+        <div style="display:flex; flex-direction:column; gap:12px">
+          <div>
+            <strong>Email:</strong> contato@soundverse.com (substitua pelo real)
+          </div>
+          <div>
+            <strong>Redes:</strong>
+            <div class="socials" style="margin-top:8px">
+              <a href="#">Instagram</a>
+              <a href="#">YouTube</a>
+              <a href="#">Spotify</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+        <div>
+          <strong>SoundVerse</strong>
+          <div class="small">© SoundVerse 2025 • Todos os direitos reservados</div>
+        </div>
+        <div class="socials">
+          <a href="#">Termos</a>
+          <a href="#">Política de Privacidade</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <a class="whatsapp" href="https://wa.me/5511999999999" target="_blank" aria-label="WhatsApp">
+    <!-- simple icon -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M20 13.05c-.2-.1-1.2-.6-1.4-.6-.2 0-.4.1-.6.2-.2.1-.6.3-.9.4-.3.1-.6.1-.9-.1-.2-.1-.8-.3-1.5-.9-.6-.5-.9-1.1-1-1.4-.1-.3 0-.6.1-.9.1-.3.9-2.2.9-2.6 0-.5-.5-.6-.8-.6-.8 0-1.8.3-2.6 1.1-.8.8-1.1 1.9-1.1 3.3 0 1.4.6 2.6 1.6 3.6 1 .9 2.4 1.7 4.1 2.3 1.6.6 3.3.5 4.6.2.3-.1.9-.4 1.2-.6.4-.2.7-.5.9-.8.1-.1.1-.2.1-.4 0-.1 0-.6-.4-.9z" fill="#02131a"></path></svg>
+  </a>
+
+  <script>
+    // Simple interactivity: fade-in on scroll, handle form submission (no backend)
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const els = document.querySelectorAll('.fade-up');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); })
+      }, {threshold:0.12});
+      els.forEach(el=>io.observe(el));
+
+      const form = document.getElementById('demoForm');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        const data = new FormData(form);
+        // Basic validation done by browser; here we simulate a send
+        const payload = {
+          nome: data.get('nome'),
+          email: data.get('email'),
+          link: data.get('link'),
+          mensagem: data.get('mensagem')
+        };
+        // For now just show a friendly toast and reset
+        alert('Demo enviada! Obrigado — nós ouviremos e responderemos por e-mail. (Este é um protótipo)');
+        form.reset();
+      });
+
+      // small enhancement: set default dark-mode
+      document.documentElement.style.backgroundColor = 'var(--bg)';
+    });
+  </script>
+</body>
+</html>
